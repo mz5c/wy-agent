@@ -64,49 +64,69 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>org.graalvm.buildtools</groupId>
-                <artifactId>native-maven-plugin</artifactId>
-                <version>0.10.6</version>
-                <extensions>true</extensions>
-                <executions>
-                    <execution>
-                        <id>build-cli</id>
-                        <goals><goal>compile-no-fork</goal></goals>
-                        <phase>package</phase>
-                        <configuration>
-                            <imageName>wy</imageName>
-                            <mainClass>com.wy.agent.cli.WyAgentCli</mainClass>
-                            <buildArgs combine.children="append">
-                                <buildArg>--initialize-at-build-time=org.yaml.snakeyaml</buildArg>
-                                <buildArg>--initialize-at-run-time=org.jline</buildArg>
-                                <buildArg>--enable-url-protocols=http,https</buildArg>
-                                <buildArg>-H:+ReportExceptionStackTraces</buildArg>
-                                <buildArg>-H:IncludeResources=META-INF/services/.*</buildArg>
-                                <buildArg>-H:IncludeResources=logback.xml</buildArg>
-                                <buildArg>-H:+AddAllCharsets</buildArg>
-                            </buildArgs>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>build-repl</id>
-                        <goals><goal>compile-no-fork</goal></goals>
-                        <phase>package</phase>
-                        <configuration>
-                            <imageName>wy-repl</imageName>
-                            <mainClass>com.wy.agent.repl.ReplApp</mainClass>
-                            <buildArgs combine.children="append">
-                                <buildArg>--initialize-at-build-time=org.yaml.snakeyaml</buildArg>
-                                <buildArg>--initialize-at-run-time=org.jline</buildArg>
-                                <buildArg>--enable-url-protocols=http,https</buildArg>
-                                <buildArg>-H:+ReportExceptionStackTraces</buildArg>
-                                <buildArg>-H:IncludeResources=META-INF/services/.*</buildArg>
-                                <buildArg>-H:IncludeResources=logback.xml</buildArg>
-                                <buildArg>-H:+AddAllCharsets</buildArg>
-                            </buildArgs>
-                        </configuration>
-                    </execution>
-                </executions>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>native</id>
+            <activation>
+                <property>
+                    <name>native</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.graalvm.buildtools</groupId>
+                        <artifactId>native-maven-plugin</artifactId>
+                        <version>0.10.6</version>
+                        <extensions>true</extensions>
+                        <executions>
+                            <execution>
+                                <id>build-cli</id>
+                                <goals><goal>compile-no-fork</goal></goals>
+                                <phase>package</phase>
+                                <configuration>
+                                    <imageName>wy</imageName>
+                                    <mainClass>com.wy.agent.cli.WyAgentCli</mainClass>
+                                    <buildArgs combine.children="append">
+                                        <buildArg>--initialize-at-build-time=org.yaml.snakeyaml</buildArg>
+                                        <buildArg>--initialize-at-run-time=org.jline</buildArg>
+                                        <buildArg>--enable-url-protocols=http,https</buildArg>
+                                        <buildArg>-H:+ReportExceptionStackTraces</buildArg>
+                                        <buildArg>-H:IncludeResources=META-INF/services/.*</buildArg>
+                                        <buildArg>-H:IncludeResources=logback.xml</buildArg>
+                                        <buildArg>-H:+AddAllCharsets</buildArg>
+                                    </buildArgs>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>build-repl</id>
+                                <goals><goal>compile-no-fork</goal></goals>
+                                <phase>package</phase>
+                                <configuration>
+                                    <imageName>wy-repl</imageName>
+                                    <mainClass>com.wy.agent.repl.ReplApp</mainClass>
+                                    <buildArgs combine.children="append">
+                                        <buildArg>--initialize-at-build-time=org.yaml.snakeyaml</buildArg>
+                                        <buildArg>--initialize-at-run-time=org.jline</buildArg>
+                                        <buildArg>--enable-url-protocols=http,https</buildArg>
+                                        <buildArg>-H:+ReportExceptionStackTraces</buildArg>
+                                        <buildArg>-H:IncludeResources=META-INF/services/.*</buildArg>
+                                        <buildArg>-H:IncludeResources=logback.xml</buildArg>
+                                        <buildArg>-H:+AddAllCharsets</buildArg>
+                                    </buildArgs>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

@@ -15,9 +15,12 @@
 
 ### 环境要求
 
-- JDK 17+
+- JDK 17+（运行 JAR 版本）
+- 或 GraalVM CE 25+（运行原生二进制版本）
 
 ### 构建
+
+**JAR 版本**（标准构建，适用于所有 JDK 17+ 环境）：
 
 ```bash
 mvn clean package -DskipTests
@@ -29,6 +32,26 @@ mvn clean package -DskipTests
 tar xzf wy-agent-dist/target/wy-agent-*-dist.tar.gz
 cd wy-agent-*/
 ```
+
+**原生二进制版本**（GraalVM native-image，毫秒级启动，无需 JDK 运行时）：
+
+```bash
+# 使用 GraalVM 构建（需设置 JAVA_HOME 或 GRAALVM_HOME 指向 GraalVM）
+JAVA_HOME=/path/to/graalvm mvn clean package -DskipTests -Dnative -pl wy-agent-native -am
+```
+
+构建产物在 `wy-agent-native/target/`：
+- `wy` — CLI 模式原生二进制（75MB）
+- `wy-repl` — REPL 模式原生二进制（77MB）
+
+可以直接运行：
+
+```bash
+./wy-agent-native/target/wy --help
+./wy-agent-native/target/wy-repl
+```
+
+使用方式与 JAR 版本相同，启动时间从秒级降至毫秒级。也可以将二进制复制到分发包 `native/` 目录，启动脚本会自动检测并优先使用。
 
 ### 配置
 
@@ -185,15 +208,19 @@ wy-agent/
 ├── wy-agent-tool-monitor/  # 系统监控
 ├── wy-agent-tool-db/       # 数据库
 ├── wy-agent-tool-k8s/      # Kubernetes
+├── wy-agent-native/        # GraalVM native-image 构建
 └── wy-agent-dist/          # 分发包
 ```
 
 ### 构建命令
 
 ```bash
-mvn clean test              # 运行全部测试
-mvn clean package -DskipTests  # 打包分发包
-mvn test -pl wy-agent-core  # 运行单个模块测试
+mvn clean test                        # 运行全部测试
+mvn clean package -DskipTests         # 打包分发包
+mvn test -pl wy-agent-core            # 运行单个模块测试
+# 原生二进制（需 GraalVM + -Dnative 激活 profile）
+JAVA_HOME=/path/to/graalvm \
+  mvn clean package -DskipTests -Dnative -pl wy-agent-native -am
 ```
 
 ### 添加新工具
