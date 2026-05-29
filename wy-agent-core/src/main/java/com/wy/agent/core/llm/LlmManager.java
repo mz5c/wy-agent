@@ -33,13 +33,18 @@ public class LlmManager {
                     .temperature(config.getTemperature())
                     .timeout(Duration.ofSeconds(60))
                     .build();
-            case "openai" -> OpenAiChatModel.builder()
-                    .apiKey(config.getApiKey())
-                    .modelName(config.getModel())
-                    .maxTokens(config.getMaxTokens())
-                    .temperature(config.getTemperature())
-                    .timeout(Duration.ofSeconds(60))
-                    .build();
+            case "openai" -> {
+                var builder = OpenAiChatModel.builder()
+                        .apiKey(config.getApiKey())
+                        .modelName(config.getModel())
+                        .maxTokens(config.getMaxTokens())
+                        .temperature(config.getTemperature())
+                        .timeout(Duration.ofSeconds(60));
+                if (config.getBaseUrl() != null && !config.getBaseUrl().isBlank()) {
+                    builder.baseUrl(config.getBaseUrl());
+                }
+                yield builder.build();
+            }
             default -> throw new IllegalArgumentException(
                     "Unsupported LLM provider: " + config.getProvider()
                     + ". Supported: anthropic, openai");

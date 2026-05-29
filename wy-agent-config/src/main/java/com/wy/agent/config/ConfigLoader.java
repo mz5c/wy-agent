@@ -52,6 +52,7 @@ public class ConfigLoader {
             if (sl.getProvider() != null) tl.setProvider(sl.getProvider());
             if (sl.getModel() != null) tl.setModel(sl.getModel());
             if (sl.getApiKey() != null) tl.setApiKey(sl.getApiKey());
+            if (sl.getBaseUrl() != null) tl.setBaseUrl(sl.getBaseUrl());
             if (sl.getMaxTokens() != 0) tl.setMaxTokens(sl.getMaxTokens());
             if (sl.getTemperature() != 0) tl.setTemperature(sl.getTemperature());
         }
@@ -78,6 +79,7 @@ public class ConfigLoader {
         config.getLlm().setProvider(resolve(config.getLlm().getProvider()));
         config.getLlm().setModel(resolve(config.getLlm().getModel()));
         config.getLlm().setApiKey(resolve(config.getLlm().getApiKey()));
+        config.getLlm().setBaseUrl(resolve(config.getLlm().getBaseUrl()));
         config.getSession().setPersistPath(resolve(config.getSession().getPersistPath()));
     }
 

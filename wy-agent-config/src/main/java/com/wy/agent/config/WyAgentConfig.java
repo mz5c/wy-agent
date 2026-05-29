@@ -22,6 +22,7 @@ public class WyAgentConfig {
         private String provider = "anthropic";
         private String model = "claude-sonnet-4-20250514";
         private String apiKey = "${ANTHROPIC_API_KEY}";
+        private String baseUrl;
         private int maxTokens = 4096;
         private double temperature = 0.3;
 
@@ -31,6 +32,8 @@ public class WyAgentConfig {
         public void setModel(String model) { this.model = model; }
         public String getApiKey() { return apiKey; }
         public void setApiKey(String apiKey) { this.apiKey = apiKey; }
+        public String getBaseUrl() { return baseUrl; }
+        public void setBaseUrl(String baseUrl) { this.baseUrl = baseUrl; }
         public int getMaxTokens() { return maxTokens; }
         public void setMaxTokens(int maxTokens) { this.maxTokens = maxTokens; }
         public double getTemperature() { return temperature; }
