@@ -3,6 +3,7 @@ package com.wy.agent.repl;
 import com.wy.agent.config.ConfigLoader;
 import com.wy.agent.config.WyAgentConfig;
 import com.wy.agent.core.agent.Agent;
+import com.wy.agent.core.llm.LlmManager;
 import com.wy.agent.core.safety.SafetyEngine;
 import com.wy.agent.core.session.SessionManager;
 import com.wy.agent.core.spi.ToolRegistry;
@@ -112,9 +113,20 @@ public class ReplApp {
                 ? pkg.getImplementationVersion() : "0.1.0-SNAPSHOT";
     }
 
+    private static LlmManager createLlmManager(WyAgentConfig config) {
+        try {
+            return new LlmManager(config.getLlm());
+        } catch (Exception e) {
+            System.err.println("Warning: Failed to initialize LLM (" + e.getMessage()
+                    + "). Running in offline mode.");
+            return null;
+        }
+    }
+
     public static void main(String[] args) throws IOException {
         WyAgentConfig config = new ConfigLoader().load();
         SafetyEngine safety = new SafetyEngine(config.getSafety());
+        LlmManager llmManager = createLlmManager(config);
         Path sessionPath = Path.of(config.getSession().getPersistPath()
                 .replaceFirst("^~", System.getProperty("user.home")));
         SessionManager session = new SessionManager(
@@ -122,6 +134,7 @@ public class ReplApp {
                 config.getSession().getMaxHistory());
         ToolRegistry registry = new ToolRegistry();
         Agent agent = new Agent(safety, session, registry);
+        agent.setLlmManager(llmManager);
         Terminal terminal = TerminalBuilder.builder().system(true).build();
         LineReader reader = LineReaderBuilder.builder().terminal(terminal).build();
         new ReplApp(agent, reader).start();

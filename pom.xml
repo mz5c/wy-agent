@@ -24,6 +24,7 @@
         <module>wy-agent-repl</module>
         <module>wy-agent-cli</module>
         <module>wy-agent-dist</module>
+        <module>wy-agent-native</module>
     </modules>
     <properties>
         <maven.compiler.source>17</maven.compiler.source>

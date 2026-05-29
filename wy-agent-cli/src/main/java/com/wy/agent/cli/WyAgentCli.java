@@ -2,6 +2,7 @@ package com.wy.agent.cli;
 
 import com.wy.agent.config.ConfigLoader;
 import com.wy.agent.core.agent.Agent;
+import com.wy.agent.core.llm.LlmManager;
 import com.wy.agent.core.safety.SafetyEngine;
 import com.wy.agent.core.session.SessionManager;
 import com.wy.agent.core.spi.ToolRegistry;
@@ -71,11 +72,15 @@ public class WyAgentCli implements Callable<Integer> {
 
             // Build core components
             SafetyEngine safetyEngine = new SafetyEngine(config.getSafety());
+            LlmManager llmManager = createLlmManager(config);
             Path persistPath = Path.of(config.getSession().getPersistPath()
                     .replaceFirst("^~", System.getProperty("user.home")));
             SessionManager sessionManager = new SessionManager(persistPath, config.getSession().getMaxHistory());
             ToolRegistry toolRegistry = new ToolRegistry();
             Agent agent = new Agent(safetyEngine, sessionManager, toolRegistry);
+            if (llmManager != null) {
+                agent.setLlmManager(llmManager);
+            }
 
             // Process
             Agent.AgentResponse response = agent.process(input);
@@ -92,5 +97,15 @@ public class WyAgentCli implements Callable<Integer> {
     public static void main(String[] args) {
         int exitCode = new CommandLine(new WyAgentCli()).execute(args);
         System.exit(exitCode);
+    }
+
+    private static LlmManager createLlmManager(com.wy.agent.config.WyAgentConfig config) {
+        try {
+            return new LlmManager(config.getLlm());
+        } catch (Exception e) {
+            System.err.println("Warning: Failed to initialize LLM (" + e.getMessage()
+                    + "). Running in offline mode.");
+            return null;
+        }
     }
 }

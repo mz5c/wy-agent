@@ -1,18 +1,32 @@
 #!/bin/bash
 # wy-agent startup script
+# Detects native binary first, falls back to JAR
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AGENT_HOME="$(dirname "$SCRIPT_DIR")"
 
-if ! command -v java &>/dev/null; then
-    echo "Error: java not found. JDK 17+ is required to run wy-agent." >&2
-    exit 1
-fi
-
-JAVA_OPTS="${JAVA_OPTS:-}"
-
 if [ -z "$1" ]; then
-    exec java $JAVA_OPTS -cp "$AGENT_HOME/lib/*" com.wy.agent.repl.ReplApp "$@"
+    # No args → REPL mode
+    NATIVE="$AGENT_HOME/native/wy-repl"
+    if [ -x "$NATIVE" ]; then
+        exec "$NATIVE"
+    fi
+    # Fallback to JAR
+    if ! command -v java &>/dev/null; then
+        echo "Error: java not found. JDK 17+ is required." >&2
+        exit 1
+    fi
+    exec java ${JAVA_OPTS:-} -cp "$AGENT_HOME/lib/*" com.wy.agent.repl.ReplApp
 else
-    exec java $JAVA_OPTS -cp "$AGENT_HOME/lib/*" com.wy.agent.cli.WyAgentCli "$@"
+    # Has args → CLI mode
+    NATIVE="$AGENT_HOME/native/wy"
+    if [ -x "$NATIVE" ]; then
+        exec "$NATIVE" "$@"
+    fi
+    # Fallback to JAR
+    if ! command -v java &>/dev/null; then
+        echo "Error: java not found. JDK 17+ is required." >&2
+        exit 1
+    fi
+    exec java ${JAVA_OPTS:-} -cp "$AGENT_HOME/lib/*" com.wy.agent.cli.WyAgentCli "$@"
 fi
