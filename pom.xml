@@ -13,6 +13,7 @@
         <module>wy-agent-bom</module>
         <module>wy-agent-config</module>
         <module>wy-agent-core</module>
+        <module>wy-agent-tool-shell</module>
     </modules>
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
