@@ -1,0 +1,65 @@
+# wy-agent 配置文件
+# 查找顺序：命令行参数 > .wy-agent.yml (当前目录) > ~/.wy-agent/config.yml > 内置默认值
+
+# ========== LLM 配置 ==========
+llm:
+  # LLM 提供商：anthropic, openai, azure-openai, ollama, google-gemini
+  provider: anthropic
+
+  # 模型名称
+  # Anthropic: claude-sonnet-4-20250514, claude-3-5-haiku-latest
+  # OpenAI:   gpt-4o, gpt-4o-mini
+  # Ollama:   llama3, qwen2.5 (需先本地启动 ollama)
+  model: claude-sonnet-4-20250514
+
+  # API Key，支持 ${ENV_VAR} 引用环境变量
+  apiKey: ${ANTHROPIC_API_KEY}
+
+  # 自定义 API 地址（可选，用于兼容 OpenAI 接口的服务如 DeepSeek）
+  # 例如：https://api.deepseek.com
+  baseUrl:
+
+  # 最大 Token 数
+  maxTokens: 4096
+
+  # 温度参数 (0.0 ~ 1.0)，越低越确定
+  temperature: 0.3
+
+# ========== 安全配置 ==========
+safety:
+  # 模式：conservative（保守）| normal（正常）| expert（专家）
+  # conservative: 所有命令需确认
+  # normal:      危险命令需确认
+  # expert:      危险命令自动执行
+  mode: normal
+
+  # 白名单命令（自动执行，无需确认）
+  whitelist:
+    - ls
+    - cat
+    - curl -s
+    - git status
+    - git log
+    - lsof
+
+  # 黑名单命令（直接拒绝执行）
+  blacklist:
+    - sudo rm -rf /
+    - chmod 777 /etc
+    - dd if=/dev/zero of=/dev/sda
+
+# ========== 会话配置 ==========
+session:
+  # 是否自动保存会话历史
+  autoSave: true
+
+  # 历史消息最大条数
+  maxHistory: 100
+
+  # 会话持久化路径
+  persistPath: ~/.wy-agent/sessions/
+
+# ========== 工具配置 ==========
+tools:
+  # 禁用的工具列表（工具名称，可选）
+  disabled: []

@@ -4,9 +4,15 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AGENT_HOME="$(dirname "$SCRIPT_DIR")"
 
-# REPL mode by default (no args or first arg doesn't start with -)
-if [[ "$1" == -* ]] || [ -n "$1" ]; then
-    exec java -cp "$AGENT_HOME/lib/*" com.wy.agent.cli.WyAgentCli "$@"
+if ! command -v java &>/dev/null; then
+    echo "Error: java not found. JDK 17+ is required to run wy-agent." >&2
+    exit 1
+fi
+
+JAVA_OPTS="${JAVA_OPTS:-}"
+
+if [ -z "$1" ]; then
+    exec java $JAVA_OPTS -cp "$AGENT_HOME/lib/*" com.wy.agent.repl.ReplApp "$@"
 else
-    exec java -cp "$AGENT_HOME/lib/*" com.wy.agent.repl.ReplApp "$@"
+    exec java $JAVA_OPTS -cp "$AGENT_HOME/lib/*" com.wy.agent.cli.WyAgentCli "$@"
 fi
