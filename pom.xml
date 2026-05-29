@@ -16,6 +16,7 @@
         <module>wy-agent-tool-shell</module>
         <module>wy-agent-tool-file</module>
         <module>wy-agent-repl</module>
+        <module>wy-agent-cli</module>
     </modules>
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
