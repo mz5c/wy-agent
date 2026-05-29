@@ -21,6 +21,11 @@ public class ToolRegistry {
 
     public List<AgentTool> getAllTools() { return List.copyOf(tools); }
 
+    /** Register a tool (useful for testing or programmatic registration). */
+    public void register(AgentTool tool) {
+        tools.add(tool);
+    }
+
     public Optional<AgentTool> getTool(String name) {
         return tools.stream().filter(t -> t.name().equals(name)).findFirst();
     }

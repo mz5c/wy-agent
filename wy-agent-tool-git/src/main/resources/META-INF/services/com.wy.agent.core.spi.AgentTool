@@ -1,0 +1,3 @@
+com.wy.agent.tool.git.GitStatusTool
+com.wy.agent.tool.git.GitLogTool
+com.wy.agent.tool.git.GitDiffTool

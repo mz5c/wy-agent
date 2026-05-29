@@ -15,6 +15,12 @@
         <module>wy-agent-core</module>
         <module>wy-agent-tool-shell</module>
         <module>wy-agent-tool-file</module>
+        <module>wy-agent-tool-code</module>
+        <module>wy-agent-tool-git</module>
+        <module>wy-agent-tool-http</module>
+        <module>wy-agent-tool-monitor</module>
+        <module>wy-agent-tool-db</module>
+        <module>wy-agent-tool-k8s</module>
         <module>wy-agent-repl</module>
         <module>wy-agent-cli</module>
         <module>wy-agent-dist</module>
@@ -55,6 +61,36 @@
             <dependency>
                 <groupId>com.wy.agent</groupId>
                 <artifactId>wy-agent-tool-file</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-code</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-git</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-http</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-monitor</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-db</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-k8s</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

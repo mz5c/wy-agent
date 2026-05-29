@@ -1,0 +1,4 @@
+com.wy.agent.tool.k8s.K8sPodsTool
+com.wy.agent.tool.k8s.K8sLogsTool
+com.wy.agent.tool.k8s.K8sDeploymentsTool
+com.wy.agent.tool.k8s.K8sServicesTool

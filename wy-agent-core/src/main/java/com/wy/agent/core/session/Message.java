@@ -16,6 +16,7 @@ public class Message {
     public static Message userMessage(String content) { return new Message(Role.USER, content); }
     public static Message assistantMessage(String content) { return new Message(Role.ASSISTANT, content); }
     public static Message systemMessage(String content) { return new Message(Role.SYSTEM, content); }
+    public static Message toolMessage(String content) { return new Message(Role.TOOL, content); }
 
     public Role getRole() { return role; }
     public String getContent() { return content; }

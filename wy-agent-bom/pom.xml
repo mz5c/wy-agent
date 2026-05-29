@@ -44,6 +44,36 @@
             </dependency>
             <dependency>
                 <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-code</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-git</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-http</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-monitor</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-db</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
+                <artifactId>wy-agent-tool-k8s</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wy.agent</groupId>
                 <artifactId>wy-agent-repl</artifactId>
                 <version>${project.version}</version>
             </dependency>

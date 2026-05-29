@@ -20,6 +20,30 @@
             <groupId>com.wy.agent</groupId>
             <artifactId>wy-agent-cli</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.wy.agent</groupId>
+            <artifactId>wy-agent-tool-code</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wy.agent</groupId>
+            <artifactId>wy-agent-tool-git</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wy.agent</groupId>
+            <artifactId>wy-agent-tool-http</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wy.agent</groupId>
+            <artifactId>wy-agent-tool-monitor</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wy.agent</groupId>
+            <artifactId>wy-agent-tool-db</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wy.agent</groupId>
+            <artifactId>wy-agent-tool-k8s</artifactId>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
