@@ -12,16 +12,11 @@ import org.jline.reader.LineReaderBuilder;
 import org.jline.reader.UserInterruptException;
 import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Set;
 
 public class ReplApp {
-    private static final Logger log = LoggerFactory.getLogger(ReplApp.class);
-
     private static final Set<String> BUILTIN_COMMANDS = Set.of(
             "/help", "/exit", "/quit", "/config", "/model", "/session", "/tools", "/confirm"
     );
