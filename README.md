@@ -167,6 +167,14 @@ tools:
 3. `.wy-agent.yml`（项目级，当前目录）
 4. 命令行参数
 
+## 运行日志
+
+日志文件位于 `~/.wy-agent/logs/wy-agent.log`，按天滚动，保留 7 天：
+
+```bash
+tail -f ~/.wy-agent/logs/wy-agent.log
+```
+
 ## 模块架构
 
 ```
