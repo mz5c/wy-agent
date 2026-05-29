@@ -1,1 +1,7 @@
-.worktrees/
+target/
+.idea/
+*.iml
+*.class
+*.jar
+*.log
+.DS_Store
