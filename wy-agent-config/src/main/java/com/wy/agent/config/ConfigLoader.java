@@ -75,13 +75,18 @@ public class ConfigLoader {
     }
 
     private void resolveEnvVars(WyAgentConfig config) {
-        String apiKey = config.getLlm().getApiKey();
-        if (apiKey != null && apiKey.startsWith("${") && apiKey.endsWith("}")) {
-            String envVar = apiKey.substring(2, apiKey.length() - 1);
+        config.getLlm().setProvider(resolve(config.getLlm().getProvider()));
+        config.getLlm().setModel(resolve(config.getLlm().getModel()));
+        config.getLlm().setApiKey(resolve(config.getLlm().getApiKey()));
+        config.getSession().setPersistPath(resolve(config.getSession().getPersistPath()));
+    }
+
+    private static String resolve(String value) {
+        if (value != null && value.startsWith("${") && value.endsWith("}")) {
+            String envVar = value.substring(2, value.length() - 1);
             String resolved = System.getenv(envVar);
-            if (resolved != null) {
-                config.getLlm().setApiKey(resolved);
-            }
+            return resolved != null ? resolved : value;
         }
+        return value;
     }
 }

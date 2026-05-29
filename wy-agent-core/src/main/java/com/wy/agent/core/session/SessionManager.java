@@ -44,14 +44,11 @@ public class SessionManager {
         try {
             Files.createDirectories(persistPath.getParent());
             StringBuilder sb = new StringBuilder();
-            sb.append("[").append("\n");
             for (Message msg : messages) {
-                sb.append("  {\"role\":\"").append(msg.getRole().name().toLowerCase())
+                sb.append("{\"role\":\"").append(msg.getRole().name().toLowerCase())
                   .append("\",\"content\":\"").append(escapeJson(msg.getContent()))
-                  .append("\"},\n");
+                  .append("\"}\n");
             }
-            if (!messages.isEmpty()) sb.setLength(sb.length() - 2);
-            sb.append("\n]");
             Files.writeString(persistPath, sb.toString(), StandardCharsets.UTF_8);
         } catch (IOException e) {
             log.error("Failed to persist session: {}", e.getMessage());
@@ -61,11 +58,10 @@ public class SessionManager {
     public void load() {
         if (!Files.exists(persistPath)) return;
         try {
-            String content = Files.readString(persistPath, StandardCharsets.UTF_8);
-            String[] entries = content.split("\\},\\s*\\{");
-            for (String entry : entries) {
-                String role = extractJsonValue(entry, "role");
-                String text = extractJsonValue(entry, "content");
+            for (String line : Files.readAllLines(persistPath, StandardCharsets.UTF_8)) {
+                if (line.isBlank()) continue;
+                String role = extractJsonValue(line, "role");
+                String text = extractJsonValue(line, "content");
                 if (role != null && text != null) {
                     Message.Role r = switch (role) {
                         case "user" -> Message.Role.USER;

@@ -4,10 +4,9 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AGENT_HOME="$(dirname "$SCRIPT_DIR")"
 
-# If args look like flags or empty, treat as CLI mode
-if [[ "$1" == -* ]] || [ -z "$1" ]; then
+# REPL mode by default (no args or first arg doesn't start with -)
+if [[ "$1" == -* ]] || [ -n "$1" ]; then
     exec java -cp "$AGENT_HOME/lib/*" com.wy.agent.cli.WyAgentCli "$@"
 else
-    # REPL mode by default
     exec java -cp "$AGENT_HOME/lib/*" com.wy.agent.repl.ReplApp "$@"
 fi

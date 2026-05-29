@@ -12,9 +12,13 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.concurrent.Callable;
+import java.util.stream.Collectors;
 
 @Command(name = "wy-agent", mixinStandardHelpOptions = true,
          description = "wy-agent CLI - single command mode")
@@ -49,16 +53,11 @@ public class WyAgentCli implements Callable<Integer> {
             // Determine input: from args or stdin pipe
             String input = query;
             if (input == null || input.isBlank()) {
-                // Try reading from piped stdin
                 try {
-                    if (System.in.available() > 0) {
-                        byte[] buffer = new byte[4096];
-                        int bytesRead = System.in.read(buffer);
-                        if (bytesRead > 0) {
-                            input = new String(buffer, 0, bytesRead).trim();
-                        }
-                    }
-                } catch (IOException e) {
+                    BufferedReader reader = new BufferedReader(
+                            new InputStreamReader(System.in, StandardCharsets.UTF_8));
+                    input = reader.lines().collect(Collectors.joining("\n")).trim();
+                } catch (Exception e) {
                     log.error("Failed to read from stdin: {}", e.getMessage());
                 }
             }

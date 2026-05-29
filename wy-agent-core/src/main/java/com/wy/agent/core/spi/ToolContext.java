@@ -21,6 +21,6 @@ public class ToolContext {
 
     public String getSessionId() { return sessionId; }
     public Path getWorkingDir() { return workingDir; }
-    public Map<String, String> getEnvironment() { return environment; }
+    public Map<String, String> getEnvironment() { return Map.copyOf(environment); }
     public Consumer<String> getOutputCallback() { return outputCallback; }
 }
