@@ -1,0 +1,3 @@
+com.wy.agent.tool.file.FileReadTool
+com.wy.agent.tool.file.FileWriteTool
+com.wy.agent.tool.file.FileSearchTool
