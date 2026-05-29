@@ -14,7 +14,6 @@ import picocli.CommandLine.Parameters;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.concurrent.Callable;
 
 @Command(name = "wy-agent", mixinStandardHelpOptions = true,
@@ -73,7 +72,8 @@ public class WyAgentCli implements Callable<Integer> {
 
             // Build core components
             SafetyEngine safetyEngine = new SafetyEngine(config.getSafety());
-            Path persistPath = Paths.get(config.getSession().getPersistPath());
+            Path persistPath = Path.of(config.getSession().getPersistPath()
+                    .replaceFirst("^~", System.getProperty("user.home")));
             SessionManager sessionManager = new SessionManager(persistPath, config.getSession().getMaxHistory());
             ToolRegistry toolRegistry = new ToolRegistry();
             Agent agent = new Agent(safetyEngine, sessionManager, toolRegistry);
